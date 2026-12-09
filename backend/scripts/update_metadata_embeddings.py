@@ -15,7 +15,7 @@ four HNSW indexes get new entries too -- 218k rows on the production DB took 30 
 motion.traj_embeddings is locked (searches wait). Run it when no measurement campaign is active.
 
 Usage:
-    python update_metadata_embeddings.py --fit postgresql://...remote... --db postgresql://...localhost.../rmpd_local
+    python update_metadata_embeddings.py --fit postgresql://...remote... --db postgresql://...target...
     python update_metadata_embeddings.py --db postgresql://...   # recompute with the existing metadata_scale.json
 """
 

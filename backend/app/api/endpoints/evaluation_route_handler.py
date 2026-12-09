@@ -356,7 +356,7 @@ async def check_orientation_data(traj_id: str, conn=Depends(get_db)):
 @cache(expire=2400)
 async def get_acc_position_by_id(traj_id: str, conn=Depends(get_db)):
     """Positioning accuracy per segment (evaluation.acc_position, filled by the recorder's
-    scripts/evaluation/acc_position_fill.py). Empty list if the trajectory has not been processed yet."""
+    scripts/db_tools/acc_position_fill.py). Empty list if the trajectory has not been processed yet."""
     try:
         rows = await conn.fetch("""
             SELECT segment_id, traj_id, stop_point, pos_mode, dx, dy, dz, p, q_deg,

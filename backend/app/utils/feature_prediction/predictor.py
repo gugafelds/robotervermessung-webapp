@@ -17,7 +17,7 @@ DURATION, not path length. The measured trajectory value
 (sidtw_average_distance) is time-weighted over its segments; path-length
 weighting over-weighted fast, high-error segments, and the weighted mean was
 pulled up by the right-skewed errors -- together a systematic overestimate of
-~+0.03 (robotervermessung-recorder scripts/active-learning/SESSION_NOTES.md,
+~+0.03 (robotervermessung-recorder scripts/evaluation/measurement_rv2_rv3.md,
 "Ursache der Überschätzung"). Median + duration lowered the MAE by 8-26 %
 depending on the reference-set size.
 

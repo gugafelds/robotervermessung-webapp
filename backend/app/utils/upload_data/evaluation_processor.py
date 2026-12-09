@@ -243,9 +243,9 @@ async def evaluate_and_upload(conn, traj_id: str, traj_data: dict):
 
 async def fill_acc_position(conn, traj_id: str):
     """Fills evaluation.acc_position for a new trajectory (after SIDTW, which gives p1_sidtw). Same rows as
-    ~/robotervermessung-recorder/scripts/evaluation/acc_position_fill.py --write, whose segment_rows() is used."""
+    ~/robotervermessung-recorder/scripts/db_tools/acc_position_fill.py --write, whose segment_rows() is used."""
     try:
-        fill_dir = os.path.expanduser('~/robotervermessung-recorder/scripts/evaluation')
+        fill_dir = os.path.expanduser('~/robotervermessung-recorder/scripts/db_tools')
         if fill_dir not in sys.path:
             sys.path.insert(0, fill_dir)
         from acc_position_fill import COLS, segment_rows

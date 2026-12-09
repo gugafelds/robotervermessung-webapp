@@ -3,7 +3,7 @@ Removes corrupt commanded positions (websocket spikes: a run of 1-3 samples leav
 coordinates with a half-value follower) from motion.traj_position_cmd and recomputes what depends on them, per trajectory
 in one transaction: evaluation.sidtw/ed (_info + _evaluation, same evaluate() as the upload), acc_position.p1_sidtw,
 traj_metadata length + position_x/y/z, and all traj_embeddings columns (same calculator as the upload).
-Detection: metrics() of robotervermessung-recorder/scripts/active-learning/analysis/position_cmd_scan.py; per segment the
+Detection: metrics() of position_cmd_scan.py (this folder, from the recorder's scripts/active-learning/analysis until 09.12.2026); per segment the
 sample whose removal lowers the largest spike most is dropped, until no spike is left (at most 12 per segment; after a zero
 the stream can need 8 samples to come back, each halving the gap: 1789562251_3 z 1, 571, 856, ... 1132 mm).
 The samples are deleted, not interpolated (the stream is irregularly timed anyway).
@@ -24,8 +24,8 @@ from dotenv import load_dotenv
 BACKEND = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 REC = os.path.expanduser('~/robotervermessung-recorder')
 load_dotenv(os.path.join(BACKEND, '.env'))
-DATABASE_URL = os.environ['DATABASE_URL']  # read now: position_cmd_scan imports recorder common.py, which points it at the local mirror
-sys.path[:0] = [BACKEND, os.path.join(REC, 'src/trajectory_evaluation'), os.path.join(REC, 'scripts/active-learning/analysis')]
+DATABASE_URL = os.environ['DATABASE_URL']
+sys.path[:0] = [BACKEND, os.path.join(REC, 'src/trajectory_evaluation'), os.path.dirname(os.path.abspath(__file__))]
 from position_cmd_scan import metrics  # noqa: E402
 from trajectory_evaluation.evaluator import evaluate  # noqa: E402
 from app.utils.upload_data.evaluation_processor import _insert_info, _insert_pos_deviations  # noqa: E402
