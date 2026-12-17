@@ -5,7 +5,7 @@ import time
 import sys
 
 sys.path.append(
-    r"\robotervermessung-webapp\backend\app"
+    r"c:\Users\muell\Desktop\Arbeit\Robotervermessung\robotervermessung-webapp\backend\app"
 )
 
 from database import get_db, get_db_pool
@@ -35,18 +35,6 @@ async def search_similar(
         dtw_mode = 'position'
         t_start = time.time()
 
-        # ── Parse parameters ─────────────────────────────────────────────
-        """prefilter_list = []
-        if prefilter_features:
-            prefilter_list = [f.strip() for f in prefilter_features.split(',') if f.strip()]
-            allowed = {'length', 'duration', 'movement_type', 'position_3d',
-                       'velocity_profile', 'acceleration_profile'}
-            invalid = [f for f in prefilter_list if f not in allowed]
-            if invalid:
-                raise HTTPException(
-                    status_code=400,
-                    detail=f"Invalid prefilter features: {invalid}. Allowed: {list(allowed)}"
-                )"""
             
         # ── Stage 1: MultiModalSearcher ──────────────────────────────────
         t1 = time.time()

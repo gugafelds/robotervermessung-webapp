@@ -7,7 +7,7 @@ import ast
 logger = logging.getLogger(__name__)
 
 sys.path.append(
-    r"\robotervermessung-webapp\backend\app"
+    r"c:\Users\muell\Desktop\Arbeit\Robotervermessung\robotervermessung-webapp\backend\app"
 )
 from utils.multimodal_framework.shape_searcher import ShapeSearcher
 from utils.metadata_embeddings.embedding_calculator import EmbeddingCalculator
@@ -107,7 +107,8 @@ class ShapeSearcherGen(ShapeSearcher):
                     e.traj_id,
                     e.{embedding_col} <=> $1::vector as distance
                 FROM motion.traj_embeddings e
-                WHERE {where_clause}
+                INNER JOIN motion.traj_info i ON i.traj_id = e.traj_id
+                WHERE {where_clause} AND i.tag LIKE 'ba-mueller%'
                 ORDER BY distance, e.seg_id
                 LIMIT $2
             """
@@ -135,10 +136,10 @@ class ShapeSearcherGen(ShapeSearcher):
             elif only_segments:
                 filter_info = "(only segments)"
 
-            logger.info(
+            """logger.info(
                 f"{mode.upper()} search for {target_id}: "
                 f"Found {len(ranked_results)} results {filter_info}"
-            )
+            )"""
 
             return ranked_results
 
@@ -154,8 +155,3 @@ class ShapeSearcherGen(ShapeSearcher):
             "velocity": False,
             "metadata": False,
         }
-        """try:
-            return await super().check_embeddings_exist(target_id)
-        except Exception as e:
-            logger.error(f"Error checking for embedding: {e}")
-            return None"""
